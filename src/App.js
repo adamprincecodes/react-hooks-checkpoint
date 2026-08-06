@@ -1,23 +1,76 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { initialMovies } from "./initialMovies";
+import MovieList from "./components/MovieList";
+import Filter from "./components/Filter";
+import AddMovie from "./components/AddMovie";
 
 function App() {
+  const [movies, setMovies] = useState(initialMovies);
+  const [titleFilter, setTitleFilter] = useState("");
+  const [ratingFilter, setRatingFilter] = useState("");
+
+  const handleAddMovie = (newMovie) => {
+    setMovies([...movies, newMovie]);
+  };
+
+  const filteredMovies = movies.filter((movie) => {
+    const matchesTitle = movie.title
+      .toLowerCase()
+      .includes(titleFilter.toLowerCase());
+    const matchesRating = ratingFilter
+      ? movie.rating >= Number(ratingFilter)
+      : true;
+    return matchesTitle && matchesRating;
+  });
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div
+      style={{
+        padding: "24px",
+        fontFamily: "sans-serif",
+        backgroundColor: "#f4f4f4",
+        margin: "0px",
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: "#b3a5a575",
+          width: "100%",
+          borderRadius: "5px",
+        }}
+      >
+        <h1 style={{ color: "#548491", textAlign: "center" }}>Movie App</h1>
+      </div>
+      <div
+        style={{
+          padding: "24px",
+          fontFamily: "sans-serif",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+        }}
+      >
+        <Filter
+          titleFilter={titleFilter}
+          setTitleFilter={setTitleFilter}
+          ratingFilter={ratingFilter}
+          setRatingFilter={setRatingFilter}
+        />
+      </div>
+      <AddMovie onAddMovie={handleAddMovie} />
+      <div
+        style={{
+          padding: "24px",
+          fontFamily: "sans-serif",
+          backgroundColor: "#f4f4f4",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+        }}
+      >
+        <h2>Movie List</h2>
+        <MovieList movies={filteredMovies} />
+      </div>
     </div>
   );
 }
