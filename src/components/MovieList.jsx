@@ -11,9 +11,11 @@ const MovieList = ({ movies }) => {
         marginTop: "20px",
       }}
     >
-      {movies.map((movie, index) => (
-        <MovieCard key={index} movie={movie} />
-      ))}
+      {movies.length > 0 ? (
+        movies.map((movie) => <MovieCard key={movie.id} movie={movie} />)
+      ) : (
+        <p>No movies found matching your criteria.</p>
+      )}
     </div>
   );
 };

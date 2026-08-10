@@ -5,6 +5,7 @@ const AddMovie = ({ onAddMovie }) => {
     title: "",
     description: "",
     posterURL: "",
+    trailerURL: "",
     rating: 1,
   });
 
@@ -15,8 +16,19 @@ const AddMovie = ({ onAddMovie }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!newMovie.title || !newMovie.description) return;
-    onAddMovie({ ...newMovie, rating: Number(newMovie.rating) });
-    setNewMovie({ title: "", description: "", posterURL: "", rating: 1 });
+    onAddMovie({
+      ...newMovie,
+      id: Date.now(),
+      rating: Number(newMovie.rating),
+    });
+    // Reset from state
+    setNewMovie({
+      title: "",
+      description: "",
+      posterURL: "",
+      trailerURL: "",
+      rating: 1,
+    });
   };
 
   return (
